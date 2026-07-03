@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+.env
+.vscode/
+
+.DS_Store
