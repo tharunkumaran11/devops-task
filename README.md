@@ -1,4 +1,4 @@
-# 🚀 Startup DevOps Platform
+# 🚀 DevOps Task
 
 ![Terraform](https://img.shields.io/badge/Terraform-IaC-623CE4?style=for-the-badge&logo=terraform)
 ![AWS](https://img.shields.io/badge/AWS-Cloud-orange?style=for-the-badge&logo=amazonaws)
@@ -6,46 +6,43 @@
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI/CD-2088FF?style=for-the-badge&logo=githubactions)
 ![Python](https://img.shields.io/badge/Python-Flask-green?style=for-the-badge&logo=python)
 
-## 📖 Project Overview
+---
 
-This project demonstrates a production-inspired AWS infrastructure for a startup backend platform using Infrastructure as Code (Terraform), Docker, GitHub Actions, and Python Flask.
+# 📖 Project Overview
 
-The infrastructure provisions a secure AWS networking environment with a VPC, public and private subnets, an EC2 instance for running a Dockerized backend, IAM roles for secure AWS access, and security groups for controlled communication. The architecture also includes Amazon RDS (PostgreSQL), Amazon ElastiCache (Redis), and Amazon S3 as part of the overall system design.
+This project demonstrates a production-inspired AWS infrastructure for a startup backend platform using **Terraform**, **Docker**, **GitHub Actions**, and **Python Flask**.
+
+The infrastructure provisions a secure AWS networking environment with a custom VPC, public and private subnets, an EC2 instance for running a Dockerized backend, IAM roles for secure AWS access, and security groups for controlled communication. The overall architecture also includes Amazon RDS (PostgreSQL), Amazon ElastiCache (Redis), and Amazon S3.
 
 ---
 
 # 🏗 AWS Architecture
 
-> Save your architecture diagram inside the **architecture/** folder as **architecture.png**.
+The application is deployed inside a custom Amazon VPC with public and private subnets. The Flask backend runs inside a Docker container on an EC2 instance located in the public subnet. PostgreSQL (Amazon RDS) and Redis (Amazon ElastiCache) are placed inside the private subnet for enhanced security. Amazon S3 is used for object storage, and an IAM Role provides secure access to AWS resources without storing credentials on the server.
 
-```text
-Users
-   │
-Internet
-   │
-Internet Gateway
-   │
-VPC
-├── Public Subnet
-│     └── EC2 (Docker + Flask)
-│
-└── Private Subnet
-      ├── Amazon RDS (PostgreSQL)
-      └── Amazon ElastiCache (Redis)
-
-EC2
-├── IAM Role
-└── Amazon S3
-```
+<p align="center">
+  <img src="architecture/architecture.png" alt="AWS Architecture" width="1000">
+</p>
 
 ---
 
 # 📁 Project Structure
 
 ```text
-startup-devops-platform
+devops-task
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
+├── app/
+│   ├── app.py
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   └── .dockerignore
 │
 ├── architecture/
+│   └── architecture.png
 │
 ├── terraform/
 │   ├── provider.tf
@@ -58,15 +55,6 @@ startup-devops-platform
 │   ├── ec2.tf
 │   └── outputs.tf
 │
-├── app/
-│   ├── app.py
-│   ├── Dockerfile
-│   └── requirements.txt
-│
-├── .github/
-│   └── workflows/
-│       └── ci.yml
-│
 ├── README.md
 ├── LICENSE
 └── .gitignore
@@ -77,10 +65,12 @@ startup-devops-platform
 # ☁ AWS Services Used
 
 - Amazon VPC
-- Public & Private Subnets
+- Public Subnet
+- Private Subnet
 - Internet Gateway
 - Amazon EC2
-- IAM Role & Instance Profile
+- IAM Role
+- IAM Instance Profile
 - Security Groups
 - Amazon S3
 - Amazon RDS (Architecture)
@@ -102,25 +92,25 @@ Terraform provisions:
 - IAM Instance Profile
 - EC2 Instance
 
-Initialize Terraform
+### Initialize Terraform
 
 ```bash
 terraform init
 ```
 
-Validate
+### Validate
 
 ```bash
 terraform validate
 ```
 
-Plan
+### Plan
 
 ```bash
 terraform plan
 ```
 
-Apply
+### Apply
 
 ```bash
 terraform apply
@@ -130,27 +120,26 @@ terraform apply
 
 # 🐳 Docker
 
-Build the image
+### Build Docker Image
 
 ```bash
 cd app
-
 docker build -t startup-backend .
 ```
 
-Run the container
+### Run Container
 
 ```bash
 docker run -d -p 5000:5000 startup-backend
 ```
 
-Application
+### Application
 
 ```
 http://localhost:5000
 ```
 
-Health Check
+### Health Check
 
 ```
 http://localhost:5000/health
@@ -160,7 +149,7 @@ http://localhost:5000/health
 
 # 🔄 CI/CD Pipeline
 
-GitHub Actions automatically performs the following:
+GitHub Actions automatically performs the following tasks:
 
 - Checkout Repository
 - Setup Python
@@ -168,10 +157,10 @@ GitHub Actions automatically performs the following:
 - Validate Flask Application
 - Build Docker Image
 
-Pipeline Trigger
+### Pipeline Trigger
 
-- Push to main
-- Pull Request to main
+- Push to `main`
+- Pull Request to `main`
 
 ---
 
@@ -189,14 +178,15 @@ Pipeline Trigger
 
 To support multiple backend services in a production environment, this architecture can be enhanced by:
 
-- Replacing EC2 with Amazon ECS or Amazon EKS
-- Storing container images in Amazon ECR
-- Adding an Application Load Balancer
-- Enabling Auto Scaling
-- Deploying Multi-AZ Amazon RDS
-- Using Redis Cluster Mode
-- Managing Terraform with reusable modules
-- Extending GitHub Actions to deploy automatically
+- Replace EC2 with Amazon ECS or Amazon EKS
+- Store container images in Amazon ECR
+- Add an Application Load Balancer
+- Enable Auto Scaling
+- Deploy Multi-AZ Amazon RDS
+- Use Redis Cluster Mode
+- Organize infrastructure using Terraform Modules
+- Extend GitHub Actions for automatic deployment
+- Add CloudWatch monitoring and logging
 
 ---
 
@@ -204,16 +194,17 @@ To support multiple backend services in a production environment, this architect
 
 - HTTPS using AWS ACM
 - Route 53 DNS
-- CloudWatch Monitoring
+- AWS CloudWatch
 - Prometheus & Grafana
 - Terraform Modules
 - AWS Secrets Manager
-- Blue/Green Deployments
+- Blue-Green Deployment
+- Infrastructure Monitoring
 
 ---
 
 # 👨‍💻 Author
 
-**Tharun Kumaran M**
+**Tharun Kumaran**
 
 DevOps Engineer | AWS | Terraform | Docker | GitHub Actions | Python
